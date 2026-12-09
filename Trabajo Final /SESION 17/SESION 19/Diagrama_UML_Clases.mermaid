@@ -1,0 +1,53 @@
+classDiagram
+    class Program {
+        -Main() void
+        -MostrarMenu() void
+        -LeerTexto(string mensaje) string
+        -LeerPaginas(string mensaje) int
+    }
+    class GestorImpresion {
+        -ColaImpresion pendientes
+        -int siguienteCodigo
+        -int trabajosImpresos
+        -int paginasImpresas
+        +RegistrarTrabajo(string usuario, string documento, int paginas) void
+        +ImprimirSiguiente() void
+        +ConsultarProximo() void
+        +MostrarPendientes() void
+        +ContarPendientes() void
+        +TotalPaginasPendientes() void
+        +MostrarEstadisticas() void
+        +CancelarPendientes() void
+    }
+    class ColaImpresion {
+        -Nodo frente
+        -Nodo final
+        -int cantidad
+        +IsEmpty() bool
+        +Count() int
+        +Enqueue(TrabajoImpresion trabajo) void
+        +Dequeue() TrabajoImpresion
+        +Peek() TrabajoImpresion
+        +Mostrar() void
+        +TotalPaginas() int
+        +Clear() void
+    }
+    class Nodo {
+        +TrabajoImpresion Dato
+        +Nodo Siguiente
+        +Nodo(TrabajoImpresion dato)
+    }
+    class TrabajoImpresion {
+        +int Codigo
+        +string Usuario
+        +string Documento
+        +int Paginas
+        +TrabajoImpresion(int codigo, string usuario, string documento, int paginas)
+        +ToString() string
+    }
+    Program ..> GestorImpresion : usa
+    GestorImpresion *-- ColaImpresion : pendientes
+    GestorImpresion ..> TrabajoImpresion : crea
+    ColaImpresion o-- Nodo : frente y final
+    Nodo --> TrabajoImpresion : Dato
+    Nodo --> Nodo : Siguiente
